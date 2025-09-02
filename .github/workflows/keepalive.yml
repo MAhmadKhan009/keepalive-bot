@@ -1,0 +1,14 @@
+name: Keep Site Alive
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # every 15 minutes
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep Alive
+        run: |
+          curl -I https://brandmarket.infinityfreeapp.com/?i=2
